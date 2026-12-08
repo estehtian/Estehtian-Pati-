@@ -4,90 +4,69 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07090d">
-  <meta name="description" content="Papan peringkat kreator TikTok — jelajahi kreator, produktivitas, dan performa dalam satu dashboard sinematik.">
-  <title>Creator Index — Papan Peringkat TikTok</title>
+  <meta name="description" content="Papan peringkat kreator TikTok dan studio AI untuk ide serta skrip konten affiliate.">
+  <title>Creator Index — Creator Directory & Affiliate Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="publik/css/main.css">
+  <link rel="stylesheet" href="publik/css/studio.css">
   <script src="publik/js/main.js" defer></script>
+  <script src="publik/js/studio.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Creator Index, beranda">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>CREATOR<span class="brand-light">INDEX</span><small>INDONESIA / 2025</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Navigasi utama">
-      <a class="nav-link active" href="#leaderboard">Peringkat</a>
-      <a class="nav-link" href="#about">Tentang</a>
-    </nav>
-    <a class="top-action" href="#submit"><span class="status-dot"></span> Daftarkan kreator <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="#home" aria-label="Creator Index, beranda"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CREATOR<span class="brand-light">INDEX</span><small>INDONESIA / CREATOR CULTURE</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a class="nav-link active" href="#leaderboard">Peringkat</a><a class="nav-link" href="#studio">Affiliate Studio</a><a class="nav-link" href="#about">Tentang</a></nav>
+    <button class="top-action" type="button" data-open-api><span class="status-dot"></span> <span id="api-status-label">Atur Gemini AI</span> <span aria-hidden="true">↗</span></button>
   </header>
 
   <main id="home" class="shell">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE CREATOR SIGNAL / VOL. 01</p>
-        <h1 id="hero-title">Panggung digital.<br><span>Jejak nyata.</span></h1>
-        <p class="hero-description">Temukan kreator TikTok yang sedang membangun momentum. Satu ruang untuk melihat konsistensi, jangkauan, dan dukungan komunitas.</p>
-        <a class="primary-button" href="#leaderboard">Jelajahi peringkat <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-label="Ilustrasi abstrak panggung digital">
-        <div class="art-grid"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
-        <div class="art-core"><span class="core-symbol">C</span><span class="core-caption">SIGNAL<br>DETECTED</span></div>
-        <span class="art-coordinate coord-a">06°12' S</span><span class="art-coordinate coord-b">106°49' E</span>
-        <span class="art-tag">CREATOR<br>ECOSYSTEM</span>
-      </div>
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE CREATOR SIGNAL / VOL. 01</p><h1 id="hero-title">Panggung digital.<br><span>Jejak nyata.</span></h1><p class="hero-description">Temukan kreator TikTok yang sedang membangun momentum, lalu rancang konten berikutnya dengan Affiliate Studio AI.</p><a class="primary-button" href="#leaderboard">Jelajahi peringkat <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-art" aria-label="Ilustrasi abstrak panggung digital"><div class="art-grid"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-core"><span class="core-symbol">C</span><span class="core-caption">SIGNAL<br>DETECTED</span></div><span class="art-coordinate coord-a">06°12' S</span><span class="art-coordinate coord-b">106°49' E</span><span class="art-tag">CREATOR<br>ECOSYSTEM</span></div>
       <div class="hero-index"><span>01</span><i></i><span>04</span></div>
     </section>
 
-    <section class="metrics" aria-label="Ringkasan papan peringkat">
-      <div class="metric"><span class="metric-label">KREATOR TERDAFTAR</span><strong id="creator-count">08</strong><span class="metric-note">di dalam direktori</span></div>
-      <div class="metric"><span class="metric-label">VIDEO TERKUMPUL</span><strong id="video-count">1.284</strong><span class="metric-note">kontribusi komunitas</span></div>
-      <div class="metric"><span class="metric-label">DUKUNGAN KOMUNITAS</span><strong id="vote-count">09.6K</strong><span class="metric-note">suara tersimpan lokal</span></div>
-      <div class="metric metric-live"><span class="live-ring"></span><span class="metric-label">STATUS SISTEM</span><strong>LIVE</strong><span class="metric-note">direktori demonstrasi</span></div>
-    </section>
+    <section class="metrics" aria-label="Ringkasan papan peringkat"><div class="metric"><span class="metric-label">KREATOR TERDAFTAR</span><strong id="creator-count">08</strong><span class="metric-note">di dalam direktori demo</span></div><div class="metric"><span class="metric-label">VIDEO TERKUMPUL</span><strong id="video-count">1.284</strong><span class="metric-note">data contoh komunitas</span></div><div class="metric"><span class="metric-label">DUKUNGAN KOMUNITAS</span><strong id="vote-count">09.6K</strong><span class="metric-note">suara tersimpan lokal</span></div><div class="metric metric-live"><span class="live-ring"></span><span class="metric-label">STATUS SISTEM</span><strong>LIVE</strong><span class="metric-note">direktori demonstrasi</span></div></section>
 
     <section id="leaderboard" class="leaderboard-section" aria-labelledby="leaderboard-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">RADAR / CREATOR LEADERBOARD</p><h2 id="leaderboard-title">Papan peringkat<span class="heading-period">.</span></h2></div>
-        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Cari kreator</span><input id="creator-search" type="search" placeholder="Cari kreator..." autocomplete="off"></label>
-      </div>
-      <div class="leaderboard-toolbar">
-        <div class="tabs" role="tablist" aria-label="Urutkan kreator">
-          <button class="tab active" role="tab" aria-selected="true" data-sort="votes">Pilihan komunitas</button>
-          <button class="tab" role="tab" aria-selected="false" data-sort="videos">Paling produktif</button>
-          <button class="tab" role="tab" aria-selected="false" data-sort="views">Jangkauan</button>
-        </div>
-        <span class="update-label"><span class="status-dot"></span> DATA CONTOH · <span id="result-count">08</span> PROFIL</span>
-      </div>
-      <div class="table-wrap">
-        <table class="creator-table">
-          <thead><tr><th scope="col">POSISI / KREATOR</th><th scope="col">VIDEO</th><th scope="col">TOTAL VIEW</th><th scope="col">DUKUNGAN</th><th scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
-          <tbody id="creator-list"></tbody>
-        </table>
-        <div id="empty-state" class="empty-state" hidden>Tidak ada kreator yang cocok. Coba kata kunci lain.</div>
-      </div>
-      <p class="data-note"><span aria-hidden="true">ⓘ</span> Data kreator dan angka di halaman ini merupakan data contoh. Suara disimpan di browser ini saja dan tidak dikirim ke server.</p>
+      <div class="section-heading"><div><p class="eyebrow">RADAR / CREATOR LEADERBOARD</p><h2 id="leaderboard-title">Papan peringkat<span class="heading-period">.</span></h2></div><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Cari kreator</span><input id="creator-search" type="search" placeholder="Cari kreator..." autocomplete="off"></label></div>
+      <div class="leaderboard-toolbar"><div class="tabs" role="tablist" aria-label="Urutkan kreator"><button class="tab active" role="tab" aria-selected="true" data-sort="votes">Pilihan komunitas</button><button class="tab" role="tab" aria-selected="false" data-sort="videos">Paling produktif</button><button class="tab" role="tab" aria-selected="false" data-sort="views">Jangkauan</button></div><span class="update-label"><span class="status-dot"></span> DATA CONTOH · <span id="result-count">08</span> PROFIL</span></div>
+      <div class="table-wrap"><table class="creator-table"><thead><tr><th scope="col">POSISI / KREATOR</th><th scope="col">VIDEO</th><th scope="col">TOTAL VIEW</th><th scope="col">DUKUNGAN</th><th scope="col"><span class="sr-only">Aksi</span></th></tr></thead><tbody id="creator-list"></tbody></table><div id="empty-state" class="empty-state" hidden>Tidak ada kreator yang cocok. Coba kata kunci lain.</div></div>
+      <p class="data-note"><span aria-hidden="true">ⓘ</span> Data kreator dan angka di halaman ini merupakan data contoh, bukan metrik TikTok aktual. Dukungan disimpan di browser ini saja.</p>
     </section>
 
-    <section id="submit" class="submit-panel" aria-labelledby="submit-title">
-      <div class="submit-copy"><p class="eyebrow">OPEN CALL / COMMUNITY</p><h2 id="submit-title">Punya jejak untuk dibagikan?</h2><p>Masukkan username dan tautan video TikTok. Formulir ini berjalan sebagai demo lokal dan tidak mengirimkan data ke server.</p></div>
-      <form id="creator-form" class="creator-form">
-        <label>Username TikTok<input id="creator-handle" name="handle" type="text" placeholder="@nama_kreator" maxlength="30" required></label>
-        <label>Tautan video<input id="video-url" name="url" type="url" placeholder="https://www.tiktok.com/@..." required></label>
-        <button class="primary-button" type="submit">Tambah ke daftar <span aria-hidden="true">↗</span></button>
-        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-      </form>
+    <section id="studio" class="studio-section" aria-labelledby="studio-title">
+      <div class="studio-heading"><div><p class="eyebrow">CREATIVE SYSTEM / GEMINI POWERED</p><h2 id="studio-title">Affiliate Studio<span class="heading-period">.</span></h2><p class="studio-intro">Ubah fakta produk menjadi ide, hook, skrip, caption, dan checklist publikasi. Tinjau hasil AI sebelum digunakan.</p></div><button class="studio-key-button" type="button" data-open-api><span class="status-dot"></span><span id="studio-key-label">Hubungkan Gemini AI</span></button></div>
+      <div class="studio-layout">
+        <aside class="studio-controls">
+          <div class="studio-card"><div class="studio-card-heading"><span>01 / QUICK START</span><small>Pilih preset</small></div><div class="preset-grid"><button type="button" class="studio-preset" data-preset="hijab">✳ Hijab instan</button><button type="button" class="studio-preset" data-preset="worksheet">▤ Worksheet anak</button><button type="button" class="studio-preset" data-preset="celana">◈ Celana pria</button><button type="button" class="studio-preset" data-preset="tanaman">❋ Perawatan tanaman</button><button type="button" class="studio-preset" data-preset="template">▧ Template desain</button></div></div>
+          <form id="studio-form" class="studio-card studio-form">
+            <div class="studio-card-heading"><span>02 / CREATIVE BRIEF</span><button type="reset" class="studio-reset">Reset ↺</button></div>
+            <label>Niche / kategori<select id="studio-niche" required><option>Fashion & Hijab</option><option>Digital Products & Worksheets</option><option>Menswear</option><option>Gardening & Lifestyle</option><option>Beauty & Personal Care</option><option>Food & Beverage</option><option>Social Media Templates & Design</option><option>Lainnya</option></select></label>
+            <label>Nama produk<input id="studio-product" maxlength="160" placeholder="Contoh: hijab instan jersey premium" required></label>
+            <label>Fitur dan fakta produk<textarea id="studio-features" maxlength="1200" rows="3" placeholder="Tulis hanya informasi yang sudah Anda verifikasi." required></textarea><small>Hindari klaim hasil, harga, stok, atau manfaat yang belum terverifikasi.</small></label>
+            <label>Target audiens<input id="studio-audience" maxlength="300" placeholder="Contoh: pekerja yang butuh outfit praktis" required></label>
+            <div class="studio-fields-row"><label>Durasi<select id="studio-duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option></select></label><label>Gaya<select id="studio-tone"><option>Review jujur</option><option>Storytelling</option><option>Edukasi / tutorial</option><option>Humor / relatable</option><option>Soft selling</option></select></label></div>
+            <label>Referensi tren/audio (opsional)<input id="studio-trend" maxlength="300" placeholder="Masukkan referensi tren yang sudah Anda cek"></label>
+            <label class="studio-check"><input id="studio-disclosure" type="checkbox" checked><span>Sertakan pengungkapan promosi/affiliate bila relevan.</span></label>
+            <button id="studio-generate" class="primary-button studio-generate" type="submit">✳ Buat paket konten <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="studio-card studio-history"><div class="studio-card-heading"><span>03 / RIWAYAT LOKAL</span><button id="studio-clear-history" class="studio-reset" type="button">Hapus semua</button></div><div id="studio-history-list"><p class="studio-muted">Hasil terakhir akan tersimpan di browser ini.</p></div></div>
+        </aside>
+        <section class="studio-output-card" aria-label="Hasil Affiliate Studio"><div class="studio-output-header"><div><span class="output-live"></span><span>OUTPUT / CONTENT BLUEPRINT</span></div><div id="studio-actions" class="studio-actions" hidden><button type="button" data-studio-action="copy">Salin teks</button><button type="button" data-studio-action="download">Unduh JSON</button></div></div><div id="studio-placeholder" class="studio-placeholder"><div class="placeholder-orb">✳</div><h3>Ruang ide Anda dimulai di sini.</h3><p>Lengkapi brief atau pilih preset. Hasil berisi konsep konten, hook, skrip per adegan, caption, prompt visual, dan checklist.</p><span>YOUR NEXT FRAME IS WAITING</span></div><div id="studio-loading" class="studio-placeholder" hidden><div class="studio-spinner"></div><h3>Menyusun creative blueprint...</h3><p>AI sedang mengolah brief Anda.</p></div><div id="studio-error" class="studio-error" role="alert" hidden></div><div id="studio-result" class="studio-result" hidden></div></section>
+      </div>
+      <p class="studio-privacy"><span aria-hidden="true">ⓘ</span> Kunci Gemini disimpan di localStorage browser dan digunakan langsung oleh perangkat ini. Jangan gunakan perangkat bersama atau membagikan kunci. Untuk penggunaan publik, gunakan backend/proxy aman. Brief dikirim ke layanan Google Gemini saat Anda membuat konten.</p>
     </section>
 
-    <section id="about" class="about-strip"><span class="about-number">CI—001</span><p>Creator Index adalah konsep direktori komunitas untuk merayakan konsistensi kreator. Peringkat bukan ukuran nilai seseorang—hanya satu cara untuk menemukan cerita berikutnya.</p><a href="#home">Kembali ke atas ↑</a></section>
+    <section id="submit" class="submit-panel" aria-labelledby="submit-title"><div class="submit-copy"><p class="eyebrow">OPEN CALL / COMMUNITY</p><h2 id="submit-title">Punya jejak untuk dibagikan?</h2><p>Masukkan username dan tautan video TikTok. Formulir ini berjalan sebagai demo lokal dan tidak mengirimkan data ke server.</p></div><form id="creator-form" class="creator-form"><label>Username TikTok<input id="creator-handle" name="handle" type="text" placeholder="@nama_kreator" maxlength="30" required></label><label>Tautan video<input id="video-url" name="url" type="url" placeholder="https://www.tiktok.com/@..." required></label><button class="primary-button" type="submit">Tambah ke daftar <span aria-hidden="true">↗</span></button><p id="form-message" class="form-message" role="status" aria-live="polite"></p></form></section>
+    <section id="about" class="about-strip"><span class="about-number">CI—001</span><p>Creator Index merayakan konsistensi kreator; Affiliate Studio membantu memulai proses kreatif. Peringkat bukan ukuran nilai seseorang, dan hasil AI perlu ditinjau sebelum dipublikasikan.</p><a href="#home">Kembali ke atas ↑</a></section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CREATOR<span class="brand-light">INDEX</span></span></a><span>BUILT FOR THE NEXT FRAME <span class="footer-star">✳</span> 2025</span><a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok ↗</a></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="api-modal" class="api-modal" role="dialog" aria-modal="true" aria-labelledby="api-modal-title" hidden><div class="api-dialog"><div class="studio-card-heading"><span id="api-modal-title">GEMINI API / SETTINGS</span><button type="button" id="api-close" class="studio-reset" aria-label="Tutup pengaturan">Tutup ×</button></div><p>Tambahkan API key Gemini untuk mengaktifkan generator. Kunci disimpan di browser Anda; hindari penggunaan pada perangkat bersama.</p><label for="api-key-input">Gemini API key</label><input id="api-key-input" type="password" autocomplete="off" placeholder="Tempel API key Anda"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Kelola API key di Google AI Studio ↗</a><div class="api-dialog-actions"><button type="button" id="api-remove">Hapus key</button><button type="button" id="api-save" class="primary-button">Simpan key</button></div></div></div>
 </body>
 </html>
