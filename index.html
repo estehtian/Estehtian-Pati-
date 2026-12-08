@@ -1,148 +1,93 @@
-<!DOCTYPE html>
-<html lang="id" class="dark">
+<!doctype html>
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Generator ide, skrip, dan strategi konten TikTok Affiliate dengan bantuan Gemini AI.">
-  <title>Affiliate Studio v4.0 — TikTok Content Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090d">
+  <meta name="description" content="Papan peringkat kreator TikTok — jelajahi kreator, produktivitas, dan performa dalam satu dashboard sinematik.">
+  <title>Creator Index — Papan Peringkat TikTok</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: {
-      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-      colors: { brand: { pink: '#FE2C55', dark: '#010101', card: '#121212', border: '#2A2A2A', accent: '#25F4EE' } }
-    } } };
-  </script>
-  <style>
-    ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#121212}::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#fe2c55}
-    :focus-visible{outline:2px solid #25F4EE;outline-offset:2px}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="publik/css/main.css">
+  <script src="publik/js/main.js" defer></script>
 </head>
-<body class="bg-black text-gray-100 font-sans min-h-screen antialiased selection:bg-brand-pink selection:text-white">
-<header class="border-b border-brand-border bg-brand-card/90 backdrop-blur-md sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-pink to-brand-accent flex items-center justify-center shadow-lg shadow-brand-pink/20"><i class="fa-solid fa-bolt text-xl"></i></div>
-      <div><div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl tracking-tight">AffiliateStudio <span class="text-brand-pink">AI</span></h1><span class="text-[10px] bg-brand-pink/20 text-brand-pink font-bold px-2 py-0.5 rounded-full border border-brand-pink/30">v4.0</span></div><p class="text-xs text-gray-400 hidden sm:block">TikTok Affiliate Content Studio</p></div>
-    </div>
-    <div class="flex items-center gap-2 sm:gap-3">
-      <div id="apiStatusBadge" class="hidden sm:flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-red-950/50 border border-red-800/50 text-red-400"><span class="w-2 h-2 rounded-full bg-red-500"></span><span id="apiStatusText">API key belum diatur</span></div>
-      <button type="button" onclick="openApiModal()" class="flex items-center gap-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-2 rounded-xl text-xs font-semibold"><i class="fa-solid fa-key"></i><span class="hidden sm:inline">Pengaturan API</span></button>
-    </div>
-  </div>
-</header>
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-  <div class="mb-6 rounded-2xl border border-brand-accent/20 bg-gradient-to-r from-brand-accent/10 via-black to-brand-pink/10 p-4 sm:p-5">
-    <div class="flex items-start gap-3"><i class="fa-solid fa-wand-magic-sparkles text-brand-accent mt-1"></i><div><h2 class="font-bold text-sm">Studio ide berbasis tren — tetap cek tren aktual di TikTok</h2><p class="text-xs text-gray-400 mt-1">Generator ini membantu mengadaptasi format dan referensi tren yang Anda masukkan. Tren audio, hashtag, dan challenge berubah cepat; gunakan Creative Center/Sounds di aplikasi untuk memverifikasi audio yang sedang naik dan izin penggunaan komersial.</p></div></div>
-  </div>
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <aside class="lg:col-span-5 space-y-5">
-      <section class="bg-brand-card rounded-2xl p-5 border border-brand-border shadow-xl">
-        <div class="flex items-center justify-between mb-3"><h2 class="text-xs font-bold tracking-wider text-gray-400 uppercase"><i class="fa-solid fa-bolt text-amber-400 mr-2"></i>Preset produk</h2><span class="text-[11px] text-gray-500">Klik untuk isi otomatis</span></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="loadPreset('hijab')" class="preset">👗 <span>Hijab instan</span></button>
-          <button type="button" onclick="loadPreset('worksheet')" class="preset">📚 <span>Worksheet anak</span></button>
-          <button type="button" onclick="loadPreset('celana')" class="preset">👖 <span>Celana pria</span></button>
-          <button type="button" onclick="loadPreset('tanaman')" class="preset">🪴 <span>Perawatan tanaman</span></button>
-          <button type="button" onclick="loadPreset('igtemplate')" class="preset">🎨 <span>Template desain</span></button>
-        </div>
-      </section>
-      <form id="generatorForm" class="bg-brand-card rounded-2xl p-5 border border-brand-border shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-brand-border pb-3"><h2 class="text-xs font-bold tracking-wider text-gray-300 uppercase"><i class="fa-solid fa-pen-to-square text-brand-pink mr-2"></i>Brief konten</h2><button type="reset" class="text-[11px] text-gray-400 hover:text-white"><i class="fa-solid fa-rotate-right mr-1"></i>Reset</button></div>
-        <div><label for="niche" class="field-label">Niche / kategori *</label><select id="niche" required class="field"><option>Fashion & Hijab</option><option>Digital Products & Worksheets</option><option>Menswear</option><option>Gardening & Lifestyle</option><option>Beauty & Personal Care</option><option>Food & Beverage</option><option>Home & Living</option><option>Social Media Templates & Design</option><option>Lainnya</option></select></div>
-        <div><label for="productName" class="field-label">Nama produk *</label><input id="productName" required maxlength="160" class="field" placeholder="Contoh: Hijab instan jersey premium"></div>
-        <div><label for="features" class="field-label">Fitur dan manfaat yang benar-benar diketahui *</label><textarea id="features" required maxlength="1200" rows="3" class="field" placeholder="Tulis fakta produk, bahan, ukuran, cara pakai, dan manfaat terverifikasi"></textarea><p class="help">Hindari klaim kesehatan/hasil yang tidak dapat dibuktikan.</p></div>
-        <div><label for="targetAudience" class="field-label">Target audiens *</label><input id="targetAudience" required maxlength="300" class="field" placeholder="Contoh: pekerja yang butuh outfit praktis"></div>
-        <div class="grid grid-cols-2 gap-3">
-          <div><label for="duration" class="field-label">Durasi</label><select id="duration" class="field"><option value="15 detik">15 detik</option><option value="30 detik" selected>30 detik</option><option value="60 detik">60 detik</option></select></div>
-          <div><label for="toneStyle" class="field-label">Gaya</label><select id="toneStyle" class="field"><option>Review jujur</option><option>Storytelling</option><option>Edukasi / tutorial</option><option>Humor / relatable</option><option>Soft selling</option><option>Hard selling yang tidak menyesatkan</option></select></div>
-        </div>
-        <div><label for="contentFormat" class="field-label">Format konten</label><select id="contentFormat" class="field"><option>AI pilih format paling cocok</option><option>Masalah → solusi → bukti demo</option><option>POV / situasi relatable</option><option>Unboxing dan first impression</option><option>Before-after yang realistis</option><option>3 tips / listicle</option><option>Storytime / pengalaman pribadi</option><option>Balas pertanyaan komentar</option><option>Behind the scenes</option><option>Perbandingan fitur secara adil</option></select></div>
-        <div><label for="trendReference" class="field-label">Referensi tren/audio (opsional)</label><input id="trendReference" maxlength="300" class="field" placeholder="Tempel tren, sound, meme, atau format yang sedang Anda lihat"><p class="help">Jangan mengandalkan AI untuk memastikan audio sedang trending atau berizin.</p></div>
-        <div><label for="goal" class="field-label">Tujuan utama</label><select id="goal" class="field"><option>Engagement dan komentar</option><option>Produk diklik / konversi affiliate</option><option>Awareness dan jangkauan</option><option>Membangun kepercayaan</option></select></div>
-        <div class="flex items-start gap-2"><input id="disclosure" type="checkbox" checked class="mt-1 accent-pink-500"><label for="disclosure" class="text-[11px] text-gray-400">Sertakan pengungkapan bahwa konten berisi promosi/tautan affiliate bila relevan.</label></div>
-        <button id="generateBtn" type="submit" class="w-full bg-gradient-to-r from-brand-pink via-red-500 to-rose-600 hover:opacity-90 disabled:opacity-50 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-opacity"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Buat paket konten lengkap</button>
-      </form>
-      <section class="bg-brand-card rounded-2xl p-4 border border-brand-border"><div class="flex items-center justify-between"><div><h3 class="text-xs font-bold text-gray-200">Riwayat lokal</h3><p class="text-[10px] text-gray-500 mt-1">Tersimpan hanya di browser ini.</p></div><button type="button" onclick="clearHistory()" class="text-[11px] text-red-300 hover:text-red-200">Hapus riwayat</button></div><div id="historyList" class="mt-3 space-y-2"></div></section>
-    </aside>
-    <section class="lg:col-span-7">
-      <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xl min-h-[600px] flex flex-col overflow-hidden">
-        <div class="px-5 py-4 border-b border-brand-border bg-black/40 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-pink"></span><h2 class="text-xs font-bold tracking-wider text-gray-200 uppercase">Paket konten</h2></div><div id="copyActions" class="hidden flex flex-wrap gap-2"><button type="button" onclick="copyToClipboard('all')" class="toolbar-btn"><i class="fa-regular fa-copy"></i> Salin semua</button><button type="button" onclick="copyToClipboard('caption')" class="toolbar-btn"><i class="fa-solid fa-hashtag"></i> Salin caption</button><button type="button" onclick="downloadResult()" class="toolbar-btn"><i class="fa-solid fa-download"></i> Unduh JSON</button></div></div>
-        <div class="p-5 sm:p-6 flex-1 flex flex-col">
-          <div id="placeholderState" class="my-auto text-center py-16 px-4"><div class="w-16 h-16 rounded-2xl bg-brand-pink/10 border border-brand-pink/20 text-brand-pink flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-clapperboard"></i></div><h3 class="text-sm font-bold text-gray-200 mb-1">Siap merancang konten berikutnya</h3><p class="text-xs text-gray-500 max-w-sm mx-auto">Isi brief produk atau pilih preset. Hasil mencakup ide tren-adaptif, hook, skrip, visual, caption, CTA, dan checklist publikasi.</p></div>
-          <div id="loadingState" class="hidden my-auto text-center py-16 px-4"><div class="w-14 h-14 rounded-full border-4 border-brand-pink/20 border-t-brand-pink animate-spin mx-auto mb-5"></div><h3 class="text-sm font-bold">Sedang menyusun paket konten…</h3><p class="text-xs text-gray-500 mt-2">Mengoptimalkan variasi ide dan skrip.</p></div>
-          <div id="errorState" class="hidden my-auto text-center py-12 px-4"><i class="fa-solid fa-triangle-exclamation text-amber-400 text-2xl"></i><p id="errorMessage" class="text-sm text-gray-300 mt-3"></p><button type="button" onclick="document.getElementById('generatorForm').requestSubmit()" class="mt-4 text-xs text-brand-accent underline">Coba lagi</button></div>
-          <div id="outputContent" class="hidden space-y-6 text-xs leading-relaxed text-gray-300"></div>
-        </div>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Creator Index, beranda">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>CREATOR<span class="brand-light">INDEX</span><small>INDONESIA / 2025</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="nav-link active" href="#leaderboard">Peringkat</a>
+      <a class="nav-link" href="#about">Tentang</a>
+    </nav>
+    <a class="top-action" href="#submit"><span class="status-dot"></span> Daftarkan kreator <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE CREATOR SIGNAL / VOL. 01</p>
+        <h1 id="hero-title">Panggung digital.<br><span>Jejak nyata.</span></h1>
+        <p class="hero-description">Temukan kreator TikTok yang sedang membangun momentum. Satu ruang untuk melihat konsistensi, jangkauan, dan dukungan komunitas.</p>
+        <a class="primary-button" href="#leaderboard">Jelajahi peringkat <span aria-hidden="true">↓</span></a>
       </div>
+      <div class="hero-art" aria-label="Ilustrasi abstrak panggung digital">
+        <div class="art-grid"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-core"><span class="core-symbol">C</span><span class="core-caption">SIGNAL<br>DETECTED</span></div>
+        <span class="art-coordinate coord-a">06°12' S</span><span class="art-coordinate coord-b">106°49' E</span>
+        <span class="art-tag">CREATOR<br>ECOSYSTEM</span>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>04</span></div>
     </section>
-  </div>
-</main>
-<div id="apiModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
-  <div class="bg-brand-card border border-brand-border w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4"><div class="flex items-center justify-between border-b border-brand-border pb-3"><h2 id="apiModalTitle" class="text-sm font-bold"><i class="fa-solid fa-key text-amber-400 mr-2"></i>Pengaturan Gemini API</h2><button type="button" onclick="closeApiModal()" aria-label="Tutup" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div><p class="text-xs text-gray-400">API key disimpan di localStorage browser Anda dan digunakan langsung dari perangkat ini. Jangan gunakan di perangkat bersama atau membagikan key. Untuk aplikasi publik, gunakan backend/proxy aman.</p><label for="apiKeyInput" class="field-label">Gemini API key</label><input type="password" id="apiKeyInput" autocomplete="off" class="field" placeholder="Tempel API key"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-amber-400 hover:underline">Buka Google AI Studio untuk mengelola key <i class="fa-solid fa-arrow-up-right-from-square"></i></a><div class="flex justify-between pt-2 border-t border-brand-border"><button type="button" onclick="removeApiKey()" class="text-xs text-red-300 hover:text-red-200">Hapus key tersimpan</button><div class="flex gap-2"><button type="button" onclick="closeApiModal()" class="px-3 py-2 rounded-lg text-xs text-gray-400">Batal</button><button type="button" onclick="saveApiKey()" class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-4 py-2 rounded-lg text-xs">Simpan</button></div></div></div>
-</div>
-<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-gray-900 border border-brand-border text-white px-4 py-3 rounded-xl shadow-2xl text-xs opacity-0 translate-y-4 transition-all pointer-events-none"></div>
-<style>
-  .field{width:100%;background:#050505;border:1px solid #2a2a2a;border-radius:.75rem;padding:.65rem .8rem;font-size:.75rem;color:white;outline:none}.field:focus{border-color:#fe2c55}.field-label{display:block;font-size:.72rem;font-weight:600;color:#d1d5db;margin-bottom:.4rem}.help{font-size:10px;color:#6b7280;margin-top:.35rem}.preset{display:flex;align-items:center;gap:.6rem;text-align:left;padding:.65rem .75rem;border-radius:.75rem;border:1px solid #2a2a2a;background:#050505;font-size:.75rem;color:#ddd}.preset:hover{border-color:#fe2c55;background:#fe2c5515}.toolbar-btn{background:#050505;border:1px solid #333;border-radius:.6rem;padding:.45rem .65rem;font-size:10px;color:#ddd}.toolbar-btn:hover{border-color:#fe2c55;color:white}.result-card{background:#050505;border:1px solid #2a2a2a;border-radius:.8rem;padding:.85rem}.result-title{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem;color:#fda4af}.result-list{display:grid;gap:.5rem}.result-item{padding:.65rem .75rem;background:#111;border:1px solid #282828;border-radius:.65rem;white-space:pre-wrap}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.5rem}.muted{color:#9ca3af}
-</style>
-<script>
-'use strict';
-const PRESETS={
-  hijab:{niche:'Fashion & Hijab',name:'Hijab instan jersey premium',features:'Bahan terasa adem, model praktis sekali pakai, menutup dada. Sesuaikan klaim dengan detail produk sebenarnya.',audience:'Hijabers harian, pekerja, dan mahasiswa',duration:'15 detik',tone:'Review jujur',contentFormat:'Masalah → solusi → bukti demo'},
-  worksheet:{niche:'Digital Products & Worksheets',name:'Printable worksheet edukasi anak',features:'File PDF berisi lembar aktivitas anak; cek jumlah halaman, rentang usia, dan isi produk sebelum menyebutkannya.',audience:'Orang tua dan pendamping belajar anak',duration:'30 detik',tone:'Edukasi / tutorial',contentFormat:'3 tips / listicle'},
-  celana:{niche:'Menswear',name:'Celana chino pria stretch',features:'Tampilkan bahan, ukuran, detail jahitan, dan cara memilih size sesuai informasi penjual.',audience:'Pria dewasa muda, pekerja, dan mahasiswa',duration:'30 detik',tone:'Review jujur',contentFormat:'Unboxing dan first impression'},
-  tanaman:{niche:'Gardening & Lifestyle',name:'Perlengkapan perawatan tanaman',features:'Jelaskan cara pakai sesuai label produk. Jangan membuat klaim hasil pasti atau klaim bebas bahan tertentu tanpa bukti.',audience:'Pemula dan penghobi tanaman hias',duration:'30 detik',tone:'Edukasi / tutorial',contentFormat:'Masalah → solusi → bukti demo'},
-  igtemplate:{niche:'Social Media Templates & Design',name:'Template desain media sosial editable',features:'Tunjukkan contoh template, cara mengedit, format file, dan aplikasi yang benar-benar didukung.',audience:'Pebisnis kecil, kreator, dan admin media sosial',duration:'30 detik',tone:'Storytelling',contentFormat:'Before-after yang realistis'}
-};
-const HISTORY_KEY='affiliate_studio_history_v4';
-let lastGeneratedData=null;
-document.addEventListener('DOMContentLoaded',()=>{checkApiKeyStatus();renderHistory();document.getElementById('generatorForm').addEventListener('submit',handleGenerate);document.getElementById('apiModal').addEventListener('click',e=>{if(e.target.id==='apiModal')closeApiModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeApiModal()})});
-function checkApiKeyStatus(){const key=localStorage.getItem('gemini_api_key')||'';const badge=document.getElementById('apiStatusBadge');document.getElementById('apiStatusText').textContent=key.trim().length>10?'API key tersimpan':'API key belum diatur';badge.className=`hidden sm:flex items-center gap-2 text-xs px-3 py-1.5 rounded-full border ${key.trim().length>10?'bg-emerald-950/50 border-emerald-800/50 text-emerald-400':'bg-red-950/50 border-red-800/50 text-red-400'}`}
-function openApiModal(){document.getElementById('apiKeyInput').value=localStorage.getItem('gemini_api_key')||'';const modal=document.getElementById('apiModal');modal.classList.remove('hidden');modal.classList.add('flex');document.getElementById('apiKeyInput').focus()}
-function closeApiModal(){const modal=document.getElementById('apiModal');modal.classList.add('hidden');modal.classList.remove('flex')}
-function saveApiKey(){const key=document.getElementById('apiKeyInput').value.trim();if(!key){showToast('API key tidak boleh kosong.','error');return}try{localStorage.setItem('gemini_api_key',key)}catch{showToast('Browser tidak mengizinkan penyimpanan lokal.','error');return}checkApiKeyStatus();closeApiModal();showToast('API key tersimpan di browser ini.');}
-function removeApiKey(){localStorage.removeItem('gemini_api_key');document.getElementById('apiKeyInput').value='';checkApiKeyStatus();closeApiModal();showToast('API key dihapus.')}
-function loadPreset(key){const p=PRESETS[key];if(!p)return;for(const [field,value] of Object.entries({niche:p.niche,productName:p.name,features:p.features,targetAudience:p.audience,duration:p.duration,toneStyle:p.tone,contentFormat:p.contentFormat}))document.getElementById(field).value=value;showToast('Preset produk dimuat.')}
-function showToast(message,type='success'){const el=document.getElementById('toast');el.textContent=message;el.classList.toggle('text-red-300',type==='error');el.classList.remove('opacity-0','translate-y-4');window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>el.classList.add('opacity-0','translate-y-4'),3200)}
-function setView(view){for(const id of ['placeholderState','loadingState','errorState','outputContent'])document.getElementById(id).classList.toggle('hidden',id!==view);if(view!=='outputContent')document.getElementById('copyActions').classList.add('hidden')}
-function getBrief(){return Object.fromEntries(['niche','productName','features','targetAudience','duration','toneStyle','contentFormat','trendReference','goal'].map(id=>[id,document.getElementById(id).value.trim()]))}
-function buildPrompt(b,includeDisclosure){return `Anda adalah strategist konten TikTok berbahasa Indonesia untuk video affiliate. Buat paket yang orisinal, natural, spesifik pada produk dan audiens, mudah direkam, serta mengikuti brief. Jangan menjanjikan konten pasti viral/FYP. Jangan mengarang spesifikasi, testimoni, harga, diskon, stok, kelangkaan, hasil, atau klaim kesehatan. Jika tren/audio tidak diberikan, sarankan format kreatif evergreen, bukan mengklaim sebuah sound/hashtag sedang trending saat ini. Jika referensi tren diberikan, adaptasi polanya dengan ide orisinal dan jangan menyalin lirik, dialog, atau karya berhak cipta. Sarankan kreator memeriksa ketersediaan audio dan izin penggunaan komersial di TikTok. Sisipkan disclosure promosi/affiliate: ${includeDisclosure?'ya, secara ringkas dan natural':'tidak diminta'}.
 
-BRIEF
-Niche: ${b.niche}
-Produk: ${b.productName}
-Fitur (fakta dari pengguna): ${b.features}
-Audiens: ${b.targetAudience}
-Durasi: ${b.duration}
-Gaya: ${b.toneStyle}
-Format: ${b.contentFormat}
-Referensi tren/audio dari pengguna (belum diverifikasi): ${b.trendReference||'tidak ada'}
-Tujuan: ${b.goal}
+    <section class="metrics" aria-label="Ringkasan papan peringkat">
+      <div class="metric"><span class="metric-label">KREATOR TERDAFTAR</span><strong id="creator-count">08</strong><span class="metric-note">di dalam direktori</span></div>
+      <div class="metric"><span class="metric-label">VIDEO TERKUMPUL</span><strong id="video-count">1.284</strong><span class="metric-note">kontribusi komunitas</span></div>
+      <div class="metric"><span class="metric-label">DUKUNGAN KOMUNITAS</span><strong id="vote-count">09.6K</strong><span class="metric-note">suara tersimpan lokal</span></div>
+      <div class="metric metric-live"><span class="live-ring"></span><span class="metric-label">STATUS SISTEM</span><strong>LIVE</strong><span class="metric-note">direktori demonstrasi</span></div>
+    </section>
 
-Kembalikan hanya JSON valid, tanpa markdown, dengan schema berikut. Semua nilai string gunakan bahasa Indonesia, kecuali ai_video_prompt yang boleh bahasa Inggris:
-{"trend_angle":"penjelasan format yang diadaptasi dan catatan verifikasi bila perlu","content_ideas":["3 konsep konten singkat dan berbeda"],"hooks":["5 hook singkat, spesifik, tanpa klaim palsu"],"script_scenes":[{"time":"00:00-00:03","visual":"arahan shot vertikal 9:16","audio_vo":"dialog/voiceover","text_on_screen":"teks layar"}],"shot_list":["daftar shot praktis"],"caption":"caption menarik dengan CTA dan disclosure affiliate jika diminta","hashtags":["3-5 hashtag relevan niche, jangan menyebut trending tanpa verifikasi"],"comment_cta":"pertanyaan alami untuk memancing komentar","ai_video_prompt":"prompt video generatif vertikal 9:16, tanpa teks atau logo palsu","editing_tips":["3 tips editing, audio hanya rekomendasi umum dan arahkan verifikasi di aplikasi"],"ab_test":{"opening_a":"variasi hook A","opening_b":"variasi hook B","metric":"metrik sederhana untuk dibandingkan"},"posting_checklist":["3 checklist sebelum upload, termasuk cek disclosure, fakta, hak audio"]}
-Pastikan jumlah adegan dan panjang VO sesuai durasi. Jangan menyatakan tren aktual, statistik, atau audio viral sebagai fakta tanpa sumber yang diberikan.`}
-async function handleGenerate(event){event.preventDefault();const apiKey=localStorage.getItem('gemini_api_key');if(!apiKey){openApiModal();showToast('Atur Gemini API key terlebih dahulu.','error');return}const brief=getBrief();if(!brief.productName||!brief.features||!brief.targetAudience){showToast('Lengkapi semua kolom wajib.','error');return}setView('loadingState');const button=document.getElementById('generateBtn');button.disabled=true;
- try{const prompt=buildPrompt(brief,document.getElementById('disclosure').checked);const models=['gemini-2.5-flash','gemini-2.0-flash'];let result=null;let lastError='';for(const model of models){try{const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.8}})});const payload=await response.json().catch(()=>({}));if(!response.ok){lastError=payload.error?.message||`HTTP ${response.status}`;if(response.status===400||response.status===401||response.status===403)break;continue}const raw=payload.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('');if(!raw)throw new Error('Respons AI kosong atau diblokir. Coba lagi.');result=JSON.parse(raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));break}catch(error){lastError=error.message}}
- if(!result)throw new Error(lastError||'Gagal menghubungi Gemini. Periksa key, kuota, dan koneksi.');result=normalizeResult(result);lastGeneratedData=result;renderResults(result);saveHistory(result,brief);showToast('Paket konten berhasil dibuat.');
- }catch(error){console.error('Generation error:',error);document.getElementById('errorMessage').textContent=error.message.includes('API_KEY_INVALID')?'API key ditolak. Periksa atau ganti key Anda.':error.message;setView('errorState')}finally{button.disabled=false}}
-function normalizeResult(r){const arr=value=>Array.isArray(value)?value.map(x=>String(x??'')):[];const obj=value=>value&&typeof value==='object'?value:{};const scenes=arr(r.script_scenes).length?[]:[];return{trend_angle:String(r.trend_angle||'Adaptasikan format kreatif dan verifikasi referensi tren di aplikasi TikTok.'),content_ideas:arr(r.content_ideas),hooks:arr(r.hooks),script_scenes:(Array.isArray(r.script_scenes)?r.script_scenes:[]).map(s=>({time:String(s?.time||''),visual:String(s?.visual||''),audio_vo:String(s?.audio_vo||''),text_on_screen:String(s?.text_on_screen||'')})),shot_list:arr(r.shot_list),caption:String(r.caption||''),hashtags:arr(r.hashtags),comment_cta:String(r.comment_cta||''),ai_video_prompt:String(r.ai_video_prompt||''),editing_tips:arr(r.editing_tips),ab_test:obj(r.ab_test),posting_checklist:arr(r.posting_checklist)}}
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
-function listItems(items){return items.length?`<ul class="result-list">${items.map(item=>`<li class="result-item">${escapeHTML(item)}</li>`).join('')}</ul>`:'<p class="muted">Tidak tersedia.</p>'}
-function section(title,content){return `<section class="result-card"><h3 class="result-title">${escapeHTML(title)}</h3>${content}</section>`}
-function renderResults(r){const scenes=r.script_scenes.map((s,i)=>`<article class="result-item"><strong class="text-brand-pink">Adegan ${i+1} · ${escapeHTML(s.time)}</strong><div class="result-grid mt-2"><p><b class="text-gray-500">VISUAL</b><br>${escapeHTML(s.visual)}</p><p><b class="text-gray-500">VOICEOVER</b><br>“${escapeHTML(s.audio_vo)}”</p><p><b class="text-gray-500">TEKS LAYAR</b><br><span class="text-amber-300">${escapeHTML(s.text_on_screen)}</span></p></div></article>`).join('');const ab=r.ab_test;const html=[section('Sudut tren & format',`<p class="whitespace-pre-wrap">${escapeHTML(r.trend_angle)}</p>`),section('3 ide konten',listItems(r.content_ideas)),section('5 hook pembuka',listItems(r.hooks)),section('Skrip adegan',scenes?`<div class="result-list">${scenes}</div>`:'<p class="muted">Tidak tersedia.</p>'),section('Shot list produksi',listItems(r.shot_list)),section('Caption, CTA & hashtag',`<p class="whitespace-pre-wrap">${escapeHTML(r.caption)}</p><p class="text-brand-pink font-semibold mt-3">${escapeHTML(r.hashtags.join(' '))}</p><p class="mt-2"><b class="text-gray-400">Ajak komentar:</b> ${escapeHTML(r.comment_cta)}</p>`),section('A/B test pembuka',`<div class="result-grid"><p class="result-item"><b>A</b><br>${escapeHTML(ab.opening_a||'')}</p><p class="result-item"><b>B</b><br>${escapeHTML(ab.opening_b||'')}</p></div><p class="muted mt-2">Ukur: ${escapeHTML(ab.metric||'')}</p>`),section('Prompt AI video 9:16',`<p class="whitespace-pre-wrap font-mono text-[11px] text-brand-accent">${escapeHTML(r.ai_video_prompt)}</p>`),section('Editing & audio',listItems(r.editing_tips)),section('Checklist sebelum upload',listItems(r.posting_checklist))].join('');const output=document.getElementById('outputContent');output.innerHTML=html;setView('outputContent');document.getElementById('copyActions').classList.remove('hidden')}
-function formatCopy(r){return `SUDUT TREN\n${r.trend_angle}\n\nIDE KONTEN\n${r.content_ideas.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nHOOK\n${r.hooks.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nSKRIP\n${r.script_scenes.map(s=>`[${s.time}]\nVisual: ${s.visual}\nVO: ${s.audio_vo}\nTeks layar: ${s.text_on_screen}`).join('\n\n')}\n\nSHOT LIST\n${r.shot_list.join('\n')}\n\nCAPTION\n${r.caption}\n${r.hashtags.join(' ')}\nCTA komentar: ${r.comment_cta}\n\nA/B TEST\nA: ${r.ab_test.opening_a||''}\nB: ${r.ab_test.opening_b||''}\nMetrik: ${r.ab_test.metric||''}\n\nPROMPT AI VIDEO\n${r.ai_video_prompt}\n\nEDITING\n${r.editing_tips.join('\n')}\n\nCHECKLIST\n${r.posting_checklist.join('\n')}`}
-async function copyText(text){try{await navigator.clipboard.writeText(text)}catch{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Gagal menyalin ke clipboard')}showToast('Teks berhasil disalin.')}
-function copyToClipboard(type){if(!lastGeneratedData)return;copyText(type==='caption'?`${lastGeneratedData.caption}\n${lastGeneratedData.hashtags.join(' ')}\n${lastGeneratedData.comment_cta}`:formatCopy(lastGeneratedData)).catch(e=>showToast(e.message,'error'))}
-function downloadResult(){if(!lastGeneratedData)return;const blob=new Blob([JSON.stringify(lastGeneratedData,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='paket-konten-tiktok.json';a.click();URL.revokeObjectURL(url)}
-function readHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{return[]}}
-function saveHistory(result,brief){const history=[{id:Date.now(),name:brief.productName,result,createdAt:new Date().toISOString()},...readHistory()].slice(0,8);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}catch{}renderHistory()}
-function renderHistory(){const el=document.getElementById('historyList');const history=readHistory();el.innerHTML=history.length?history.map(item=>`<button type="button" class="w-full text-left text-[11px] p-2 rounded-lg border border-brand-border hover:border-brand-pink text-gray-300" onclick="loadHistory(${Number(item.id)})"><span class="block font-semibold truncate">${escapeHTML(item.name)}</span><span class="text-gray-500">${escapeHTML(new Date(item.createdAt).toLocaleString('id-ID'))}</span></button>`).join(''):'<p class="text-[11px] text-gray-500">Belum ada hasil tersimpan.</p>'}
-function loadHistory(id){const item=readHistory().find(entry=>entry.id===id);if(!item)return;lastGeneratedData=normalizeResult(item.result);renderResults(lastGeneratedData);showToast('Hasil dari riwayat dimuat.')}
-function clearHistory(){localStorage.removeItem(HISTORY_KEY);renderHistory();showToast('Riwayat lokal dihapus.')}
-</script>
+    <section id="leaderboard" class="leaderboard-section" aria-labelledby="leaderboard-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">RADAR / CREATOR LEADERBOARD</p><h2 id="leaderboard-title">Papan peringkat<span class="heading-period">.</span></h2></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Cari kreator</span><input id="creator-search" type="search" placeholder="Cari kreator..." autocomplete="off"></label>
+      </div>
+      <div class="leaderboard-toolbar">
+        <div class="tabs" role="tablist" aria-label="Urutkan kreator">
+          <button class="tab active" role="tab" aria-selected="true" data-sort="votes">Pilihan komunitas</button>
+          <button class="tab" role="tab" aria-selected="false" data-sort="videos">Paling produktif</button>
+          <button class="tab" role="tab" aria-selected="false" data-sort="views">Jangkauan</button>
+        </div>
+        <span class="update-label"><span class="status-dot"></span> DATA CONTOH · <span id="result-count">08</span> PROFIL</span>
+      </div>
+      <div class="table-wrap">
+        <table class="creator-table">
+          <thead><tr><th scope="col">POSISI / KREATOR</th><th scope="col">VIDEO</th><th scope="col">TOTAL VIEW</th><th scope="col">DUKUNGAN</th><th scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
+          <tbody id="creator-list"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>Tidak ada kreator yang cocok. Coba kata kunci lain.</div>
+      </div>
+      <p class="data-note"><span aria-hidden="true">ⓘ</span> Data kreator dan angka di halaman ini merupakan data contoh. Suara disimpan di browser ini saja dan tidak dikirim ke server.</p>
+    </section>
+
+    <section id="submit" class="submit-panel" aria-labelledby="submit-title">
+      <div class="submit-copy"><p class="eyebrow">OPEN CALL / COMMUNITY</p><h2 id="submit-title">Punya jejak untuk dibagikan?</h2><p>Masukkan username dan tautan video TikTok. Formulir ini berjalan sebagai demo lokal dan tidak mengirimkan data ke server.</p></div>
+      <form id="creator-form" class="creator-form">
+        <label>Username TikTok<input id="creator-handle" name="handle" type="text" placeholder="@nama_kreator" maxlength="30" required></label>
+        <label>Tautan video<input id="video-url" name="url" type="url" placeholder="https://www.tiktok.com/@..." required></label>
+        <button class="primary-button" type="submit">Tambah ke daftar <span aria-hidden="true">↗</span></button>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="about" class="about-strip"><span class="about-number">CI—001</span><p>Creator Index adalah konsep direktori komunitas untuk merayakan konsistensi kreator. Peringkat bukan ukuran nilai seseorang—hanya satu cara untuk menemukan cerita berikutnya.</p><a href="#home">Kembali ke atas ↑</a></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CREATOR<span class="brand-light">INDEX</span></span></a><span>BUILT FOR THE NEXT FRAME <span class="footer-star">✳</span> 2025</span><a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok ↗</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
