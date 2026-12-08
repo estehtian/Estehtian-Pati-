@@ -116,7 +116,68 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
+function initializePageViews() {
+  const views = [
+    { id: 'leaderboard', label: 'Peringkat' },
+    { id: 'studio', label: 'Affiliate Studio' },
+    { id: 'submit', label: 'Daftarkan kreator' },
+    { id: 'about', label: 'Tentang' }
+  ];
+  const metrics = document.querySelector('.metrics');
+  const switcher = document.createElement('nav');
+  switcher.className = 'page-switcher';
+  switcher.setAttribute('aria-label', 'Pilih fitur');
+  switcher.setAttribute('role', 'tablist');
+  switcher.setAttribute('aria-label', 'Navigasi fitur utama');
+
+  views.forEach(({ id, label }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'page-switch';
+    button.dataset.pageView = id;
+    button.setAttribute('role', 'tab');
+    button.textContent = label;
+    switcher.append(button);
+  });
+  metrics.after(switcher);
+
+  function activate(id, scroll = false) {
+    const selected = views.some((view) => view.id === id) ? id : 'leaderboard';
+    views.forEach(({ id: viewId }) => {
+      const panel = document.getElementById(viewId);
+      if (panel) panel.hidden = viewId !== selected;
+      const button = switcher.querySelector(`[data-page-view="${viewId}"]`);
+      button.classList.toggle('active', viewId === selected);
+      button.setAttribute('aria-selected', String(viewId === selected));
+    });
+    document.querySelectorAll('.main-nav a[href^="#"]').forEach((link) => {
+      const target = link.getAttribute('href').slice(1);
+      link.classList.toggle('active', target === selected || (target === 'home' && selected === 'leaderboard'));
+    });
+    if (scroll) switcher.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  switcher.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page-view]');
+    if (button) activate(button.dataset.pageView);
+  });
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.closest('.page-switcher')) return;
+    const target = link.getAttribute('href').slice(1);
+    if (target === 'home') { event.preventDefault(); activate('leaderboard', true); return; }
+    if (views.some((view) => view.id === target)) {
+      event.preventDefault();
+      activate(target, true);
+      history.replaceState(null, '', `#${target}`);
+    }
+  });
+  const initial = views.some((view) => view.id === location.hash.slice(1)) ? location.hash.slice(1) : 'leaderboard';
+  activate(initial);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initializePageViews();
   render();
 
   document.querySelectorAll('.tab').forEach((tab) => {
