@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AffiliateStudio AI v3.2 - TikTok Content Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pink: '#FE2C55',
+                            dark: '#010101',
+                            card: '#121212',
+                            border: '#2A2A2A',
+                            accent: '#25F4EE'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for dark modern aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fe2c55;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-100 font-sans min-h-screen antialiased selection:bg-brand-pink selection:text-white">
+
+    <header class="border-b border-brand-border bg-brand-card/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-pink to-brand-accent flex items-center justify-center text-white shadow-lg shadow-brand-pink/20">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+                            AffiliateStudio <span class="text-brand-pink">AI</span>
+                        </h1>
+                        <span class="text-[10px] bg-brand-pink/20 text-brand-pink font-bold px-2 py-0.5 rounded-full border border-brand-pink/30">v3.2</span>
+                    </div>
+                    <p class="text-xs text-gray-400 hidden sm:block">Portable TikTok Affiliate Script & Video Prompt Generator</p>
+                </div>
+            </div>
+
+            <!-- API Status Indicator & Settings Button -->
+            <div class="flex items-center space-x-3">
+                <div id="apiStatusBadge" class="hidden sm:flex items-center space-x-2 text-xs px-3 py-1.5 rounded-full bg-red-950/50 border border-red-800/50 text-red-400">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    <span id="apiStatusText">API Key Belum Set</span>
+                </div>
+                <button onclick="openApiModal()" class="flex items-center space-x-2 bg-gradient-to-r from-amber-500/10 to-amber-600/20 hover:from-amber-500/20 hover:to-amber-600/30 text-amber-300 border border-amber-500/30 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Set Gemini API Key</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- LEFT SIDEBAR: Controls, Presets & Input Form (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <div class="bg-brand-card rounded-2xl p-5 border border-brand-border shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xs font-bold tracking-wider text-gray-400 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-bolt-lightning text-amber-400"></i>
+                            Preset Produk Cepat
+                        </h2>
+                        <span class="text-[11px] text-gray-500">Klik untuk isi otomatis</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="loadPreset('hijab')" class="group text-left p-2.5 rounded-xl border border-brand-border bg-black/40 hover:bg-brand-pink/10 hover:border-brand-pink/50 transition-all flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-shirt text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs font-bold text-gray-200 group-hover:text-brand-pink truncate">1. Hijab Instan</p>
+                                <p class="text-[10px] text-gray-500 truncate">Fashion & Hijab</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="loadPreset('worksheet')" class="group text-left p-2.5 rounded-xl border border-brand-border bg-black/40 hover:bg-brand-pink/10 hover:border-brand-pink/50 transition-all flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-pdf text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs font-bold text-gray-200 group-hover:text-brand-pink truncate">2. Worksheet Printable</p>
+                                <p class="text-[10px] text-gray-500 truncate">Digital Product</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="loadPreset('celana')" class="group text-left p-2.5 rounded-xl border border-brand-border bg-black/40 hover:bg-brand-pink/10 hover:border-brand-pink/50 transition-all flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-user-tie text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs font-bold text-gray-200 group-hover:text-brand-pink truncate">3. Celana Pria Premium</p>
+                                <p class="text-[10px] text-gray-500 truncate">Menswear</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="loadPreset('tanaman')" class="group text-left p-2.5 rounded-xl border border-brand-border bg-black/40 hover:bg-brand-pink/10 hover:border-brand-pink/50 transition-all flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-seedling text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs font-bold text-gray-200 group-hover:text-brand-pink truncate">4. Tips Merawat Tanaman</p>
+                                <p class="text-[10px] text-gray-500 truncate">Gardening & Lifestyle</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="loadPreset('igtemplate')" class="group text-left p-2.5 rounded-xl border border-brand-border bg-black/40 hover:bg-brand-pink/10 hover:border-brand-pink/50 transition-all flex items-start gap-2.5 sm:col-span-2">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-layer-group text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs font-bold text-gray-200 group-hover:text-brand-pink truncate">5. Template Feed IG Editable</p>
+                                <p class="text-[10px] text-gray-500 truncate">Social Media Design & Canva</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="generatorForm" onsubmit="handleGenerate(event)" class="bg-brand-card rounded-2xl p-5 border border-brand-border shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border/60 pb-3">
+                        <h2 class="text-xs font-bold tracking-wider text-gray-300 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-brand-pink"></i>
+                            Form Detail Produk
+                        </h2>
+                        <button type="button" onclick="resetForm()" class="text-[11px] text-gray-400 hover:text-white flex items-center gap-1 transition-colors">
+                            <i class="fa-solid fa-rotate-right"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Niche Selector -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Niche / Kategori Produk *</label>
+                        <select id="niche" required class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition-all">
+                            <option value="Fashion & Hijab">Fashion & Hijab</option>
+                            <option value="Digital Products & Worksheets">Digital Products & Worksheets</option>
+                            <option value="Menswear">Menswear / Fashion Pria</option>
+                            <option value="Gardening & Lifestyle">Gardening & Lifestyle</option>
+                            <option value="Social Media Templates & Design">Social Media Templates & Design</option>
+                        </select>
+                    </div>
+
+                    <!-- Product Name -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Nama Produk Affiliate *</label>
+                        <input type="text" id="productName" required placeholder="Contoh: Hijab Instan Jersey Premium Anti Meleot" class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition-all">
+                    </div>
+
+                    <!-- Features & Benefits -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Keunggulan & Manfaat Utama *</label>
+                        <textarea id="features" required rows="3" placeholder="Contoh: Bahan adem tak perlu disetrika, menutup dada sempurna, tegak di dahi anti peyot." class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Target Audience -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Target Audiens *</label>
+                        <input type="text" id="targetAudience" required placeholder="Contoh: Ibu rumah tangga sat-set, mahasiswi terburu-buru" class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition-all">
+                    </div>
+
+                    <!-- Duration & Delivery Style -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1.5">Durasi Video</label>
+                            <select id="duration" class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-pink transition-all">
+                                <option value="15 Detik (Fast Racun)">15 Detik (Fast Racun)</option>
+                                <option value="30 Detik (Standard Story)" selected>30 Detik (Standard Story)</option>
+                                <option value="60 Detik (Deep Review)">60 Detik (Deep Review)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1.5">Gaya Penyampaian</label>
+                            <select id="toneStyle" class="w-full bg-black/60 border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-pink transition-all">
+                                <option value="Hard Selling Racun TikTok">Hard Selling Racun TikTok</option>
+                                <option value="Mommy Curhat & Solusi">Mommy Curhat & Solusi</option>
+                                <option value="Edukasi Tutorial">Edukasi Tutorial</option>
+                                <option value="Soft Selling Storytelling">Soft Selling Storytelling</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="generateBtn" class="w-full bg-gradient-to-r from-brand-pink via-red-500 to-rose-600 hover:from-rose-600 hover:to-brand-pink text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg shadow-brand-pink/25 hover:shadow-brand-pink/40 transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Buat Konten & AI Video Prompt</span>
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- RIGHT PANEL: Generated Results Workspace (7 Cols) -->
+            <div class="lg:col-span-7">
+                <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xl min-h-[600px] flex flex-col overflow-hidden">
+                    
+                    <!-- Panel Header / Toolbar -->
+                    <div class="px-5 py-4 border-b border-brand-border bg-black/40 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-pink"></span>
+                            <h2 class="text-xs font-bold tracking-wider text-gray-200 uppercase">Hasil Generator Konten</h2>
+                        </div>
+                        <div id="copyActions" class="hidden flex items-center space-x-2">
+                            <button onclick="copyToClipboard('promptOnly')" class="bg-black/60 hover:bg-black border border-brand-border hover:border-gray-500 text-gray-300 text-[11px] px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-video text-brand-accent"></i> Copy Prompt AI
+                            </button>
+                            <button onclick="copyToClipboard('allContent')" class="bg-brand-pink/20 hover:bg-brand-pink/30 border border-brand-pink/40 text-brand-pink text-[11px] px-2.5 py-1.5 rounded-lg transition-all font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Output Content -->
+                    <div class="p-6 flex-1 flex flex-col">
+
+                        <!-- Placeholder State (When Empty) -->
+                        <div id="placeholderState" class="my-auto text-center py-16 px-4">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-pink/10 border border-brand-pink/20 text-brand-pink flex items-center justify-center mx-auto mb-4 text-2xl">
+                                <i class="fa-solid fa-clapperboard"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-200 mb-1">Siap Bikin Konten TikTok Affiliate Viral</h3>
+                            <p class="text-xs text-gray-500 max-w-sm mx-auto mb-6">
+                                Pilih preset produk cepat di sebelah kiri atau isi form manual, lalu klik tombol generator untuk menghasilkan skrip lengkap.
+                            </p>
+                            <div class="inline-flex items-center space-x-2 bg-black/60 border border-brand-border px-3 py-1.5 rounded-full text-[11px] text-gray-400">
+                                <i class="fa-solid fa-microchip text-brand-pink"></i>
+                                <span>Powered by Google Gemini AI</span>
+                            </div>
+                        </div>
+
+                        <!-- Loading Spinner State -->
+                        <div id="loadingState" class="hidden my-auto text-center py-16 px-4">
+                            <div class="relative w-16 h-16 mx-auto mb-6">
+                                <div class="w-16 h-16 rounded-full border-4 border-brand-pink/20 border-t-brand-pink animate-spin"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-brand-pink">
+                                    <i class="fa-solid fa-sparkles text-sm"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-gray-200 mb-1">Menyusun Konten Affiliate Viral...</h3>
+                            <p class="text-xs text-gray-500 max-w-xs mx-auto animate-pulse">
+                                Meracik 5 Hook memikat, Skrip adegan, Prompt Video 9:16, dan Hashtag tren...
+                            </p>
+                        </div>
+
+                        <!-- Output Content Result Area -->
+                        <div id="outputContent" class="hidden space-y-6 text-xs leading-relaxed text-gray-300">
+                            <!-- Dynamic Content Rendered Here via JS -->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="apiModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-key text-amber-400"></i>
+                    <h3 class="text-sm font-bold text-white">Pengaturan Gemini API Key</h3>
+                </div>
+                <button onclick="closeApiModal()" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-gray-400 leading-relaxed">
+                Aplikasi ini berjalan secara aman langsung di browser Anda. Masukkan Gemini API Key pribadi (gratis dari Google AI Studio) untuk akses pemrosesan tanpa batasan.
+            </p>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Gemini API Key Anda</label>
+                <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full bg-black border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 transition-all font-mono">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="inline-block text-[11px] text-amber-400 hover:underline mt-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Dapatkan API Key Gratis di Google AI Studio
+                </a>
+            </div>
+
+            <div class="flex items-center justify-end space-x-2 pt-2 border-t border-brand-border">
+                <button onclick="closeApiModal()" class="px-4 py-2 rounded-xl text-xs text-gray-400 hover:text-white hover:bg-black/40 transition-all">
+                    Batal
+                </button>
+                <button onclick="saveApiKey()" class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-lg shadow-amber-500/20">
+                    Simpan Key
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 border border-brand-border text-white px-4 py-3 rounded-xl shadow-2xl text-xs flex items-center space-x-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toastMessage">Pesan Toast</span>
+    </div>
+
+    <script>
+        // Preset Datasets (Custom tailored to user requests)
+        const PRESETS = {
+            hijab: {
+                niche: "Fashion & Hijab",
+                name: "Hijab Instan Jersey Premium Anti Meleot",
+                features: "Bahan jersey sutra super adem, tegak di dahi tanpa perlu pashmina inner, menutup dada sempurna, sekali slup langsung rapi tanpa jarum.",
+                audience: "Ibu rumah tangga sat-set, wanita karir terburu-buru, santriwati, hijabers harian",
+                duration: "15 Detik (Fast Racun)",
+                tone: "Hard Selling Racun TikTok"
+            },
+            worksheet: {
+                niche: "Digital Products & Worksheets",
+                name: "Paket Printable Worksheet Edukasi Anak Usia 2-5 Tahun",
+                features: "100+ Halaman modul belajar gunting tempel, tracing garis, mewarnai & mengenal huruf. Format PDF siap cetak kapan saja di rumah.",
+                audience: "Orang tua / Ibu muda (Mamah Muda) yang mau kurangi gadget anak, guru PAUD/TK",
+                duration: "30 Detik (Standard Story)",
+                tone: "Mommy Curhat & Solusi"
+            },
+            celana: {
+                niche: "Menswear",
+                name: "Celana Chino Pria Slimfit Stretch Premium",
+                features: "Bahan cotton twill melar (elastic), tidak kaku saat duduk atau naik motor, jahitan dua rantai awet, warna tidak luntur setelah dicuci.",
+                audience: "Pria dewasa muda, pekerja kantor, mahasiswa gaya kasual-formal",
+                duration: "30 Detik (Standard Story)",
+                tone: "Hard Selling Racun TikTok"
+            },
+            tanaman: {
+                niche: "Gardening & Lifestyle",
+                name: "Pupuk Organik Cair & Nutrisi Pemicu Bunga/Daun Tanaman",
+                features: "Bikin daun monstera/aglaonema makin mengkilap, mempercepat tunas baru, praktis tinggal semprot seminggu sekali, bebas kimia berbahaya.",
+                audience: "Pecinta tanaman hias indoor, emak-emak berkebun di rumah, pemula plant parent",
+                duration: "60 Detik (Deep Review)",
+                tone: "Edukasi Tutorial"
+            },
+            igtemplate: {
+                niche: "Social Media Templates & Design",
+                name: "100+ Template Canva Feed IG Aesthetic Bisnis & Affiliate",
+                features: "Desain profesional siap pakai di Canva HP, ganti foto & tulisan dalam 1 menit, cocok untuk promosi produk online shop & affiliate.",
+                audience: "Pebisnis online shop, TikTok Affiliate creator, freelancer, admin sosmed",
+                duration: "30 Detik (Standard Story)",
+                tone: "Soft Selling Storytelling"
+            }
+        };
+
+        // App Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            checkApiKeyStatus();
+        });
+
+        function checkApiKeyStatus() {
+            const apiKey = localStorage.getItem('gemini_api_key');
+            const badge = document.getElementById('apiStatusBadge');
+            const text = document.getElementById('apiStatusText');
+
+            badge.classList.remove('hidden');
+            if (apiKey && apiKey.trim().length > 10) {
+                badge.className = "flex items-center space-x-2 text-xs px-3 py-1.5 rounded-full bg-emerald-950/50 border border-emerald-800/50 text-emerald-400";
+                text.innerText = "API Key Aktif";
+            } else {
+                badge.className = "flex items-center space-x-2 text-xs px-3 py-1.5 rounded-full bg-red-950/50 border border-red-800/50 text-red-400";
+                text.innerText = "API Key Belum Set";
+            }
+        }
+
+        function openApiModal() {
+            const apiKey = localStorage.getItem('gemini_api_key') || '';
+            document.getElementById('apiKeyInput').value = apiKey;
+            document.getElementById('apiModal').classList.remove('hidden');
+        }
+
+        function closeApiModal() {
+            document.getElementById('apiModal').classList.add('hidden');
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            if (!key) {
+                showToast("API Key tidak boleh kosong!", "error");
+                return;
+            }
+            localStorage.setItem('gemini_api_key', key);
+            checkApiKeyStatus();
+            closeApiModal();
+            showToast("Gemini API Key berhasil disimpan!", "success");
+        }
+
+        function loadPreset(key) {
+            const p = PRESETS[key];
+            if (!p) return;
+
+            document.getElementById('niche').value = p.niche;
+            document.getElementById('productName').value = p.name;
+            document.getElementById('features').value = p.features;
+            document.getElementById('targetAudience').value = p.audience;
+            document.getElementById('duration').value = p.duration;
+            document.getElementById('toneStyle').value = p.tone;
+
+            showToast(`Preset "${p.name.substring(0, 20)}..." dimuat!`, "success");
+        }
+
+        function resetForm() {
+            document.getElementById('generatorForm').reset();
+            showToast("Form berhasil di-reset", "success");
+        }
+
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.innerText = msg;
+            if (type === "success") {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-sm";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-red-400 text-sm";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        async function handleGenerate(e) {
+            e.preventDefault();
+
+            const apiKey = localStorage.getItem('gemini_api_key');
+            if (!apiKey) {
+                openApiModal();
+                showToast("Silakan atur Gemini API Key terlebih dahulu!", "error");
+                return;
+            }
+
+            const niche = document.getElementById('niche').value;
+            const productName = document.getElementById('productName').value;
+            const features = document.getElementById('features').value;
+            const targetAudience = document.getElementById('targetAudience').value;
+            const duration = document.getElementById('duration').value;
+            const toneStyle = document.getElementById('toneStyle').value;
+
+            // UI State Change to Loading
+            document.getElementById('placeholderState').classList.add('hidden');
+            document.getElementById('outputContent').classList.add('hidden');
+            document.getElementById('copyActions').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('generateBtn').disabled = true;
+
+            const prompt = `
+Kamu adalah seorang Top TikTok Affiliate Marketer dan AI Video Prompt Expert. 
+Buatkan strategi & skrip konten video TikTok Affiliate yang berpotensi FYP untuk produk berikut:
+
+- Kategori/Niche: ${niche}
+- Nama Produk: ${productName}
+- Keunggulan & Fitur Utama: ${features}
+- Target Audiens: ${targetAudience}
+- Durasi Video: ${duration}
+- Gaya Penyampaian: ${toneStyle}
+
+TOLONG BERIKAN RESPON LENGKAP DALAM FORMAT JSON RIGID DENGAN STRUKTUR BERIKUT (Gunakan bahasa Indonesia yang santai, persuasif, dan alami khas TikTok):
+
+{
+  "hooks": [
+    "Hook 1 (Tipe Penasaran/Masalah)",
+    "Hook 2 (Tipe Spilling/Racun)",
+    "Hook 3 (Tipe Visual Shock)",
+    "Hook 4 (Tipe Edukasi/Tips)",
+    "Hook 5 (Tipe FOMO/Promo)"
+  ],
+  "script_scenes": [
+    {
+      "time": "00:00 - 00:03",
+      "visual": "Instruksi pengambilan gambar visual shot 9:16",
+      "audio_vo": "Kata-kata Voiceover / Ucapan di Kamera",
+      "text_on_screen": "Teks Judul di Layar"
+    }
+  ],
+  "ai_video_prompt": "Prompt teks bahasa Inggris terperinci untuk AI Video Generator 9:16 (Google Veo / Google Flow) yang menggambarkan adegan estetis produk ini",
+  "caption": "Draft caption TikTok menarik + Call to Action keranjang kuning",
+  "hashtags": "#Hashtag1 #Hashtag2 #Hashtag3 #TikTokAffiliate #RacunTikTok",
+  "editing_tips": "2-3 tips transisi & musik/sound CapCut agar video lebih menarik"
+}
+`;
+
+            try {
+                // List of model endpoints to try in order of preference
+                const modelsToTry = [
+                    'gemini-3-flash-preview',
+                    'gemini-2.5-flash'
+                ];
+
+                let response = null;
+                let lastErrorMsg = "";
+
+                // Use user provided API key or fallback to environment runtime token if available
+                const activeApiKey = apiKey || (typeof __google_api_key !== 'undefined' ? __google_api_key : '');
+
+                for (const model of modelsToTry) {
+                    try {
+                        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeApiKey}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts: [{ text: prompt }] }],
+                                generationConfig: {
+                                    responseMimeType: "application/json",
+                                    temperature: 0.7
+                                }
+                            })
+                        });
+
+                        if (res.ok) {
+                            response = res;
+                            break; // Success! Exit loop
+                        } else {
+                            const errData = await res.json();
+                            lastErrorMsg = errData.error?.message || `HTTP ${res.status}`;
+                        }
+                    } catch (err) {
+                        lastErrorMsg = err.message;
+                    }
+                }
+
+                if (!response) {
+                    throw new Error(lastErrorMsg || "Gagal menghubungi API Gemini dengan model yang tersedia.");
+                }
+
+                const data = await response.json();
+                const rawText = data.candidates[0].content.parts[0].text;
+                const result = JSON.parse(rawText);
+
+                renderResults(result);
+
+            } catch (error) {
+                console.error("API Error:", error);
+                showToast("Terjadi kesalahan: " + error.message, "error");
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('placeholderState').classList.remove('hidden');
+            } finally {
+                document.getElementById('generateBtn').disabled = false;
+            }
+        }
+
+        function renderResults(res) {
+            const container = document.getElementById('outputContent');
+            
+            let scenesHTML = res.script_scenes.map((scene, idx) => `
+                <div class="bg-black/50 border border-brand-border/60 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-brand-pink">
+                        <span>Adegan ${idx + 1} (${scene.time})</span>
+                        <span class="text-gray-500 font-normal">Teknik 9:16</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                        <div class="bg-brand-card p-2 rounded-lg border border-brand-border/40">
+                            <span class="block text-[10px] text-gray-500 font-semibold mb-0.5">VISUAL:</span>
+                            <span class="text-gray-300">${scene.visual}</span>
+                        </div>
+                        <div class="bg-brand-card p-2 rounded-lg border border-brand-border/40">
+                            <span class="block text-[10px] text-gray-500 font-semibold mb-0.5">VOICEOVER:</span>
+                            <span class="text-white font-medium">"${scene.audio_vo}"</span>
+                        </div>
+                        <div class="bg-brand-card p-2 rounded-lg border border-brand-border/40">
+                            <span class="block text-[10px] text-gray-500 font-semibold mb-0.5">TEKS LAYAR:</span>
+                            <span class="text-amber-300">${scene.text_on_screen}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            let hooksHTML = res.hooks.map((h, i) => `
+                <li class="flex items-start gap-2 bg-black/40 border border-brand-border/40 p-2.5 rounded-xl">
+                    <span class="w-5 h-5 rounded-full bg-brand-pink/20 text-brand-pink text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i+1}</span>
+                    <span class="text-gray-200">${h}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <!-- 5 Hook Options -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-hook"></i> 5 Pilihan Hook Pembuka (FYP Trigger)
+                    </h3>
+                    <ul class="grid grid-cols-1 gap-2">${hooksHTML}</ul>
+                </div>
+
+                <!-- Scene Script -->
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-xs font-bold text-brand-pink uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-film"></i> Rincian Skrip Adegan Video
+                    </h3>
+                    <div class="space-y-2.5">${scenesHTML}</div>
+                </div>
+
+                <!-- AI Video Prompt -->
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-xs font-bold text-brand-accent uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-video"></i> Prompt AI Video (Google Veo / Flow Ready)
+                    </h3>
+                    <div class="bg-black/80 border border-brand-accent/30 rounded-xl p-3 font-mono text-[11px] text-brand-accent relative group">
+                        <p id="promptText" class="select-all">${res.ai_video_prompt}</p>
+                    </div>
+                </div>
+
+                <!-- Caption & Hashtags -->
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-hashtag"></i> Caption & Hashtag TikTok
+                    </h3>
+                    <div class="bg-black/50 border border-brand-border rounded-xl p-3 space-y-1.5">
+                        <p class="text-gray-200 whitespace-pre-line">${res.caption}</p>
+                        <p class="text-brand-pink font-semibold">${res.hashtags}</p>
+                    </div>
+                </div>
+
+                <!-- Editing Tips -->
+                <div class="bg-gradient-to-r from-purple-950/30 to-indigo-950/30 border border-purple-800/40 rounded-xl p-3">
+                    <h4 class="text-xs font-bold text-purple-300 mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic"></i> Tips Editing CapCut & Musik
+                    </h4>
+                    <p class="text-gray-300 text-[11px]">${res.editing_tips}</p>
+                </div>
+            `;
+
+            document.getElementById('loadingState').classList.add('hidden');
+            container.classList.remove('hidden');
+            document.getElementById('copyActions').classList.remove('hidden');
+
+            // Save text copy references to global window
+            window.lastGeneratedData = res;
+            showToast("Konten berhasil dibuat!", "success");
+        }
+
+        function copyToClipboard(type) {
+            if (!window.lastGeneratedData) return;
+
+            let textToCopy = "";
+            if (type === 'promptOnly') {
+                textToCopy = window.lastGeneratedData.ai_video_prompt;
+            } else {
+                const res = window.lastGeneratedData;
+                textToCopy = `=== 5 HOOK TIKTOK AFFILIATE ===\n` +
+                    res.hooks.map((h, i) => `${i+1}. ${h}`).join('\n') +
+                    `\n\n=== SKRIP ADEGAN VIDEO ===\n` +
+                    res.script_scenes.map(s => `[${s.time}]\nVisual: ${s.visual}\nVO: "${s.audio_vo}"\nTeks: ${s.text_on_screen}\n`).join('\n') +
+                    `=== PROMPT AI VIDEO (9:16) ===\n${res.ai_video_prompt}\n\n` +
+                    `=== CAPTION & HASHTAG ===\n${res.caption}\n${res.hashtags}\n\n` +
+                    `=== TIPS EDITING CAPCUT ===\n${res.editing_tips}`;
+            }
+
+            // Fallback execCommand for iframe compatibility
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(type === 'promptOnly' ? "Prompt AI tersalin!" : "Semua konten tersalin!", "success");
+        }
+    </script>
+</body>
+</html>
