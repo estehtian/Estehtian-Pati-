@@ -68,3 +68,8 @@ Backend PHP dan frontend GitHub Pages **belum terintegrasi** hanya dengan konfig
 ## Status
 
 Proyek ini masih berupa prototipe. Jangan mengiklankan data peringkat sebagai metrik TikTok aktual atau menyatakan login, database, sinkronisasi kreator, dan otomatisasi TikTok aktif sebelum integrasi serta pengujian produksi selesai.
+
+
+## Deployment ke Google Cloud Run
+
+Paket container dan panduan deployment tersedia di [`DEPLOYMENT_PACKAGE.md`](DEPLOYMENT_PACKAGE.md) dan [`CLOUD_RUN_DEPLOY.md`](CLOUD_RUN_DEPLOY.md). Dockerfile menjalankan backend PHP pada port 8080. Deployment tetap memerlukan konfigurasi layanan Google Cloud, secret, dan database MySQL yang benar; deployment container belum membuktikan semua fitur aplikasi berjalan.
