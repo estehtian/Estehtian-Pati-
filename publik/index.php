@@ -8,14 +8,21 @@ require_once __DIR__ . '/../src/helpers.php';
 require_once __DIR__ . '/../src/middleware.php';
 
 spl_autoload_register(static function (string $class): void {
-    $prefix = 'Controllers\\';
-    if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
+    $prefixes = [
+        'Controllers\\' => __DIR__ . '/../src/controllers/',
+        'Models\\' => __DIR__ . '/../src/models/',
+    ];
+
+    foreach ($prefixes as $prefix => $directory) {
+        if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
+            continue;
+        }
+        $name = str_replace('\\', '/', substr($class, strlen($prefix)));
+        $path = $directory . $name . '.php';
+        if (is_file($path)) {
+            require_once $path;
+        }
         return;
-    }
-    $name = substr($class, strlen($prefix));
-    $path = __DIR__ . '/../src/controllers/' . $name . '.php';
-    if (is_file($path)) {
-        require_once $path;
     }
 });
 
@@ -39,10 +46,10 @@ if ($route === 'home' && $method === 'GET') {
 } elseif ($route === 'logout' && $method === 'POST') {
     Controllers\AuthController::logout();
 } elseif ($route === 'dashboard' && $method === 'GET') {
-    \\Middleware\\auth();
+    \Middleware\auth();
     Controllers\HomeController::dashboard();
 } elseif ($route === 'video/submit' && $method === 'POST') {
-    \\Middleware\\auth();
+    \Middleware\auth();
     Controllers\VideoController::submit();
 } elseif ($route === 'vote' && $method === 'POST') {
     Controllers\VoteController::vote();
