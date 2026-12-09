@@ -2,7 +2,7 @@
 namespace Controllers;
 class VideoController {
     static function submit(): void {
-        \verify_csrf($_POST['csrf']);
+        \verify_csrf((string)($_POST['csrf'] ?? ''));
         $url = trim($_POST['url']);
         $vid = \extract_tiktok_video_id($url);
         if (!$vid) die('Link tidak valid');
