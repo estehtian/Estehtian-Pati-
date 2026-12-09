@@ -30,7 +30,7 @@ Untuk GitHub Pages, pilih branch `main` dan folder root di **Settings → Pages*
 
 ## Gemini API dan keamanan
 
-Versi frontend saat ini meminta API key Gemini melalui antarmuka browser dan menyimpannya di localStorage. Ini hanya layak untuk penggunaan pribadi/eksperimen pada perangkat tepercaya. Pengunjung dapat memeriksa kode browser dan permintaan jaringan. Jangan memasukkan key yang memiliki akses atau anggaran sensitif pada situs publik.
+Versi frontend saat ini meminta API key Gemini melalui antarmuka browser dan menyimpannya sementara di sessionStorage (selama sesi tab). Key tetap dapat dibaca oleh JavaScript dan terlihat pada permintaan jaringan browser. Ini hanya layak untuk penggunaan pribadi/eksperimen pada perangkat tepercaya. Pengunjung dapat memeriksa kode browser dan permintaan jaringan. Jangan memasukkan key yang memiliki akses atau anggaran sensitif pada situs publik.
 
 Untuk produksi, pindahkan pemanggilan Gemini ke endpoint backend. Simpan key sebagai secret di hosting server, tambahkan autentikasi, pembatasan penggunaan, validasi input, dan pencatatan biaya. Jangan menaruh API key di HTML, JavaScript, atau repository.
 
