@@ -22,14 +22,14 @@
 
   function updateApiStatus() {
     let configured = false;
-    try { configured = Boolean(localStorage.getItem(API_KEY)); } catch { /* Storage may be disabled. */ }
+    try { configured = Boolean(sessionStorage.getItem(API_KEY)); } catch { /* Storage may be disabled. */ }
     const label = configured ? 'Gemini AI siap' : 'Atur Gemini AI';
     $('api-status-label').textContent = label;
     $('studio-key-label').textContent = configured ? 'API key tersimpan di browser' : 'Hubungkan Gemini AI';
   }
 
   function openModal() {
-    try { $('api-key-input').value = localStorage.getItem(API_KEY) || ''; } catch { $('api-key-input').value = ''; }
+    try { $('api-key-input').value = sessionStorage.getItem(API_KEY) || ''; } catch { $('api-key-input').value = ''; }
     $('api-modal').hidden = false;
     $('api-key-input').focus();
   }
@@ -164,7 +164,7 @@ Pastikan jumlah adegan dan panjang VO sesuai durasi. Jangan menyatakan sesuatu s
   async function handleGenerate(event) {
     event.preventDefault();
     let key = '';
-    try { key = localStorage.getItem(API_KEY) || ''; } catch { /* handled below */ }
+    try { key = sessionStorage.getItem(API_KEY) || ''; } catch { /* handled below */ }
     if (!key) { openModal(); notify('Atur Gemini API key terlebih dahulu.'); return; }
     const brief = getBrief();
     if (!brief.product || !brief.features || !brief.audience) { notify('Lengkapi semua kolom brief wajib.'); return; }
@@ -173,8 +173,8 @@ Pastikan jumlah adegan dan panjang VO sesuai durasi. Jangan menyatakan sesuatu s
       let result = null; let lastError = '';
       for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
         try {
-          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({ contents: [{ parts: [{ text: promptFor(brief) }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.8 } })
           });
           const payload = await response.json().catch(() => ({}));
@@ -207,10 +207,10 @@ Pastikan jumlah adegan dan panjang VO sesuai durasi. Jangan menyatakan sesuatu s
     $('api-save').addEventListener('click', () => {
       const key = $('api-key-input').value.trim();
       if (!key) { notify('API key tidak boleh kosong.'); return; }
-      try { localStorage.setItem(API_KEY, key); } catch { notify('Browser tidak mengizinkan penyimpanan key.'); return; }
+      try { sessionStorage.setItem(API_KEY, key); } catch { notify('Browser tidak mengizinkan penyimpanan key.'); return; }
       updateApiStatus(); closeModal(); notify('API key disimpan di browser ini.');
     });
-    $('api-remove').addEventListener('click', () => { try { localStorage.removeItem(API_KEY); } catch { /* ignore */ } $('api-key-input').value = ''; updateApiStatus(); closeModal(); notify('API key dihapus dari browser ini.'); });
+    $('api-remove').addEventListener('click', () => { try { sessionStorage.removeItem(API_KEY); } catch { /* ignore */ } $('api-key-input').value = ''; updateApiStatus(); closeModal(); notify('API key dihapus dari browser ini.'); });
     document.querySelectorAll('[data-preset]').forEach((button) => button.addEventListener('click', () => {
       const preset = presets[button.dataset.preset]; if (!preset) return;
       $('studio-niche').value = preset.niche; $('studio-product').value = preset.product; $('studio-features').value = preset.features;
