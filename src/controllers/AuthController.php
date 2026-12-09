@@ -5,7 +5,7 @@ class AuthController {
         require __DIR__.'/../views/register.php';
     }
     static function register(): void {
-        \verify_csrf($_POST['csrf']);
+        \verify_csrf((string)($_POST['csrf'] ?? ''));
         $user = trim($_POST['username']);
         $pass = $_POST['password'];
         $tiktok = trim($_POST['tiktok_username']);
@@ -35,7 +35,7 @@ class AuthController {
         require __DIR__.'/../views/login.php';
     }
     static function login(): void {
-        \verify_csrf($_POST['csrf']);
+        \verify_csrf((string)($_POST['csrf'] ?? ''));
         $user = $_POST['username'];
         $pass = $_POST['password'];
         $st = \db()->prepare('SELECT id,password_hash FROM users WHERE username=?');
