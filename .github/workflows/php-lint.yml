@@ -1,0 +1,20 @@
+name: PHP syntax check
+
+on:
+  push:
+    branches: [main, repair/backend-foundation]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: Lint PHP files
+        run: |
+          find src publik -type f -name '*.php' -print0 | xargs -0 -n1 php -l

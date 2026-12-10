@@ -1,4 +1,7 @@
+Options -Indexes
 RewriteEngine On
+
+# Preserve existing files and directories (CSS, JavaScript, images, etc.).
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php [QSA,L]
+RewriteRule ^(.+?)/?$ index.php?route=$1 [QSA,L]
